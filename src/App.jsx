@@ -1,0 +1,45 @@
+import {Route, Routes} from 'react-router-dom'
+import { Home } from './pages/Home'
+import { About } from './pages/About'
+import { Contact } from './pages/Contact'
+import { Product } from './pages/Product'
+import { NotFoubd } from './pages/NotFoubd'
+import { Nav } from './conponents/nav'
+import { Footer } from './conponents/footer'
+import { Men } from './pages/Men'
+import { Women } from './pages/Women'
+import { Kids } from './pages/Kids'
+import { Course } from './pages/Course'
+import { CourseDetails } from './pages/CourseDetails'
+
+export const App = () => {
+  return (
+    <div>
+
+      <Nav/>
+
+      <Routes>
+
+        <Route path='/' element={<Home/>} /> 
+        <Route path='/about' element={<About/>} /> 
+        <Route path='/contact' element={<Contact/>} /> 
+
+        <Route path='/product' element={<Product/>}>
+          <Route path='men' element={<Men/>} />
+          <Route path='women' element={<Women/>} />
+          <Route path='kids' element={<Kids/>} />
+        </Route> 
+
+        <Route path='/course' element={<Course/>} />
+        <Route path='/course/:id' element={<CourseDetails/>}/>
+         
+
+        <Route path='*' element={<NotFoubd/>} /> 
+
+      </Routes>
+
+      <Footer/>
+
+    </div>
+  )
+}
